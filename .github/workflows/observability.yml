@@ -25,7 +25,7 @@ jobs:
     - name: Select the Rust toolchain
       run: |
         rustup show active-toolchain
-    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@9f400b71c978c8c3974863f4dd25331d3d1be79d # v0.6.176
+    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@ce059f3ab4818c06a3edbfe1082eca7846cf5c17 # v0.6.183
     - name: Format
       shell: bash
       run: |
