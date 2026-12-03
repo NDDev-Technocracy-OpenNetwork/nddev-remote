@@ -31,7 +31,7 @@ jobs:
     - name: Select the Rust toolchain
       run: |
         rustup show active-toolchain
-    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@f8c04f30d916927b96be04737fae2cf924ec0124 # v0.6.195
     - name: Format
       shell: bash
       run: |
@@ -56,7 +56,7 @@ jobs:
     - name: Select the Rust toolchain
       run: |
         rustup show active-toolchain
-    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@f8c04f30d916927b96be04737fae2cf924ec0124 # v0.6.195
     - name: Test
       shell: bash
       run: |
@@ -115,9 +115,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@f8c04f30d916927b96be04737fae2cf924ec0124 # v0.6.195
         with:
-          tools: zizmor@1.32.0
+          tools: zizmor
       - name: Install actionlint 1.7.12 and gitleaks 8.30.1, checked against their digests
         run: |
           set -euo pipefail
