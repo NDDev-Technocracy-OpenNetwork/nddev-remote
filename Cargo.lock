@@ -4928,7 +4928,7 @@ dependencies = [
 
 [[package]]
 name = "rds-agent"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -4957,7 +4957,7 @@ dependencies = [
 
 [[package]]
 name = "rds-audio"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "opus",
@@ -4967,7 +4967,7 @@ dependencies = [
 
 [[package]]
 name = "rds-bench"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -4993,7 +4993,7 @@ dependencies = [
 
 [[package]]
 name = "rds-cli"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -5020,7 +5020,7 @@ dependencies = [
 
 [[package]]
 name = "rds-client"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -5043,7 +5043,7 @@ dependencies = [
 
 [[package]]
 name = "rds-core"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "bytes",
@@ -5059,7 +5059,7 @@ dependencies = [
 
 [[package]]
 name = "rds-desktop"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "blake3",
@@ -5111,7 +5111,7 @@ dependencies = [
 
 [[package]]
 name = "rds-discovery"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "data-encoding",
@@ -5136,7 +5136,7 @@ dependencies = [
 
 [[package]]
 name = "rds-net"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -5167,7 +5167,7 @@ dependencies = [
 
 [[package]]
 name = "rds-observe"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "clap",
  "data-encoding",
@@ -5187,7 +5187,7 @@ dependencies = [
 
 [[package]]
 name = "rds-relay"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -5213,7 +5213,7 @@ dependencies = [
 
 [[package]]
 name = "rds-server"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -5233,7 +5233,7 @@ dependencies = [
 
 [[package]]
 name = "rds-ssh"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "russh",
  "thiserror 2.0.21",
@@ -5242,7 +5242,7 @@ dependencies = [
 
 [[package]]
 name = "rds-sync"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "blake3",

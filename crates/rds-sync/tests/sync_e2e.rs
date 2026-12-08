@@ -501,25 +501,32 @@ async fn torn_journal_still_resumes() {
     let src = src_dir.join("torn.bin");
     std::fs::write(&src, &data).unwrap();
 
-    // Partial first pass, then tear the meta file: truncated garbage.
-    let c_ep2 = c_ep.clone();
-    let src2 = src.clone();
-    let t = target.clone();
-    let attempt = tokio::spawn(async move { push(&c_ep2, t, &src2).await });
-    tokio::time::sleep(Duration::from_millis(80)).await;
-    attempt.abort();
-    tokio::time::sleep(Duration::from_millis(120)).await;
-    let state_dir = server_dir.join(".rds-sync");
-    if state_dir.exists() {
-        for e in std::fs::read_dir(&state_dir).unwrap().flatten() {
-            let meta = e.path().join("meta");
-            if meta.exists() {
-                std::fs::write(&meta, b"torn!").unwrap();
-            }
-        }
-    }
+    // Persist a verified partial receive, then tear its metadata only after
+    // releasing the journal. Cancellation and lock release have separate tests.
+    let manifest = manifest_of(&data);
+    let mut journal = rds_sync::journal::Journal::open(&server_dir, "torn.bin", &manifest).unwrap();
+    assert!(
+        journal
+            .store(0, &data[..manifest.chunks[0].len as usize])
+            .unwrap()
+    );
+    drop(journal);
+
+    let name = format!(
+        "v2-{}-{}",
+        blake3::Hash::from(manifest.root).to_hex(),
+        blake3::hash(b"torn.bin").to_hex()
+    );
+    let meta = server_dir.join(".rds-sync").join(name).join("meta");
+    assert!(meta.is_file());
+    std::fs::write(&meta, b"torn!").unwrap();
+
     let stats = push(&c_ep, target.clone(), &src).await.unwrap();
-    assert!(stats.fetched <= stats.total);
+    assert_eq!(
+        stats.fetched + 1,
+        stats.total,
+        "the persisted part must be reused"
+    );
     assert_eq!(std::fs::read(server_dir.join("torn.bin")).unwrap(), data);
 }
 

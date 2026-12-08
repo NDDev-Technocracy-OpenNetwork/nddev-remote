@@ -25,9 +25,10 @@ jobs:
     - name: Select the Rust toolchain
       run: |
         rustup show active-toolchain
-    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@f8c04f30d916927b96be04737fae2cf924ec0124 # v0.6.195
+    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
       with:
-        tools: cargo-deny
+        # The pinned installer catalog supports 0.22.1, not 0.22.2.
+        tools: cargo-deny@0.22.1
     - name: Install cargo-audit 0.23.0, checked against their digests
       run: |
         set -euo pipefail
