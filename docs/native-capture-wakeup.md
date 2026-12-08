@@ -39,5 +39,5 @@ Tests exercise notification before wait entry, cadence cancellation, real Linux
 event-FD readiness and lifetime, native image/failure ownership, actual H.264
 producer cancellation and reservation release. The explicit ignored X11 sample
 requires an owned static Xvfb display; its resource result is recorded in
-[the capture report](reports/native-capture-idle.md). This fixture is not a claim
+historical qualification evidence. This fixture is not a claim
 of physical display, hardware codec or whole-host CPU qualification.

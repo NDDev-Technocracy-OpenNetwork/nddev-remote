@@ -6,11 +6,11 @@ RemoteDesktop v2, ScreenCast v5, embedded cursors, keyboard/pointer grants,
 monitor stream IDs and current EIS region mappings. It does not authorize an
 unattended login screen, privileged scanout or hardware codecs.
 
-The [native functional receipt](reports/rds-wayland-native-20261011.md) records
+The native functional receipt records
 two-monitor capture/decode, restored permission and non-mutating EI sync ACKs.
 Physical input/presentation, revocation and installed acceptance remain separate.
 
-The prepared host now uses native [failure and stop notifications](reports/wayland-idle-notifications.md)
+The prepared host now uses native failure and stop notifications
 for its coordinator, PipeWire owner and EI request actor. The report keeps their
 qualification separate from startup readiness and physical resource acceptance.
 

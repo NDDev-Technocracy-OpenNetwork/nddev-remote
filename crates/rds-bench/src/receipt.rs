@@ -1,6 +1,6 @@
 //! Append-only machine-readable receipts (W0.6).
 //!
-//! One JSON object per line in `docs/receipts/rds-receipts.jsonl`. Each
+//! One JSON object per line in `target/checkpoints/rds-receipts.jsonl`. Each
 //! receipt records the full commit SHA, dirty flag, digests of the bench
 //! binary and `Cargo.lock`, the pinned toolchain channel, enabled
 //! features, OS/arch, topology class, repetitions, observed failures and
@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use std::path::Path;
 
 pub const SCHEMA_VERSION: u16 = 1;
-pub const DEFAULT_LOG: &str = "docs/receipts/rds-receipts.jsonl";
+pub const DEFAULT_LOG: &str = "target/checkpoints/rds-receipts.jsonl";
 const GENESIS: &str = "genesis";
 const STATUSES: [&str; 3] = ["pass", "fail", "partial"];
 

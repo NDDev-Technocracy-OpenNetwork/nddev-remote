@@ -80,5 +80,5 @@ A saturated kind can occupy the pending-task budget; per-service reservations,
 negotiated limits and desktop stale-frame policy remain W2/W7 work. This change
 does not claim quality-of-service isolation under saturation.
 
-The [2026-09-25 receipt](reports/rds-uni-routing-20260925.md) records real-loopback
+The 2026-09-25 receipt records real-loopback
 ownership, stalled-tag, queue saturation and cleanup checks on both backends.

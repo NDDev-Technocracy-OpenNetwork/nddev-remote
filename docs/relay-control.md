@@ -86,7 +86,7 @@ Client and server application limits are defined below. The notice group limit
 is per broadcast, not a single shared limit across every concurrent detach.
 The two registration deadlines are
 not a separate long-stall campaign. Native macOS and deployed service acceptance
-remain open. See the [receipt](reports/rds-relay-control-20260925.md).
+remain open.
 
 ## Relay-link failure boundary
 

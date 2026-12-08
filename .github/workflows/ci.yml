@@ -2,8 +2,9 @@ name: ci
 
 on:
   pull_request:
+    branches: [dev, main]
   push:
-    branches: [main]
+    branches: [dev, main]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  # Obsolete pull-request heads are cancelled; a running main validation always completes.
+  # Obsolete pull-request heads are cancelled; a running branch validation always completes.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The test lanes build the workspace under seven feature sets; with full debuginfo their
@@ -132,8 +133,8 @@ jobs:
       - name: Lint and audit workflows
         run: |
           actionlint
-          zizmor --offline --no-progress .github/workflows/ci.yml .github/workflows/observability.yml .github/workflows/supply-chain.yml .github/workflows/security.yml
-      - name: Scan new pull request commits, or the full history on main
+          zizmor --offline --no-progress .github/workflows/ci.yml .github/workflows/observability.yml .github/workflows/supply-chain.yml .github/workflows/security.yml .github/workflows/promotion.yml
+      - name: Scan new pull request commits, or the full history on branch pushes
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}

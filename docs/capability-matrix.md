@@ -57,7 +57,7 @@ only what is actually served. `ping`/`info` are the always-on control plane.
 | desktop-backend:x11 | experimental | `x11` feature; X11 display socket; x11rb connect ok | xvfb contract tests; CI x11 lane |
 | desktop-backend:image-copy | stub | ext-image-copy-capture-v1 compositor; backend unwritten | `probe()` returns `Ok(None)` |
 | desktop-backend:kms | stub | DRM/KMS seat; backend unwritten | `probe()` returns `Ok(None)` |
-| desktop-backend:pipewire | experimental | Linux `portal` feature; explicitly prepared local RemoteDesktop/ScreenCast permission; mapped BGRA/BGRx floor | [Wayland contract](wayland-portal.md); [native two-monitor capture, restore and EI sync](reports/rds-wayland-native-20261011.md); physical input, revocation and installed acceptance separate |
+| desktop-backend:pipewire | experimental | Linux `portal` feature; explicitly prepared local RemoteDesktop/ScreenCast permission; mapped BGRA/BGRx floor | [Wayland contract](wayland-portal.md); native two-monitor capture, restore and EI sync; physical input, revocation and installed acceptance separate |
 | desktop-backend:screencapturekit | experimental | macOS 13+, `host` feature, locally prepared Screen Recording and Accessibility grants | bounded native owner and shared software producer; native screen/input/restart qualification required |
 | desktop-backend:dxgi | unavailable | Windows host; no module | roadmap only |
 
@@ -104,16 +104,16 @@ only what is actually served. `ping`/`info` are the always-on control plane.
 
 | Capability | State | Runtime prerequisites | Evidence |
 |---|---|---|---|
-| measure:handshake | implemented | loopback agent | `docs/reports/` |
-| measure:ping | implemented | loopback agent | `docs/reports/` |
-| measure:transfer-receiver-ack-v1 | implemented | loopback agent + verified-receipt TCP target | `docs/reports/` |
-| measure:multiconnect | implemented | impairment profile | `docs/reports/` |
-| measure:relay-fallback | implemented | local iroh relay | `docs/reports/` |
-| measure:impaired | implemented | impairment profile | `docs/reports/` |
-| measure:resolve-connect | implemented | local registry fixture | `docs/reports/` |
-| measure:migration | implemented | two local owned relays (noq); iroh lane reports SKIPPED | `docs/reports/` |
-| measure:calibration | implemented | rate-cap impairment below the loopback ceiling; noq socket pacing or iroh proxy | `docs/reports/` |
-| measure:recovery | implemented | live socket impairment (noq); iroh lane reports SKIPPED | `docs/reports/` |
+| measure:handshake | implemented | loopback agent | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:ping | implemented | loopback agent | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:transfer-receiver-ack-v1 | implemented | loopback agent + verified-receipt TCP target | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:multiconnect | implemented | impairment profile | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:relay-fallback | implemented | local iroh relay | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:impaired | implemented | impairment profile | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:resolve-connect | implemented | local registry fixture | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:migration | implemented | two local owned relays (noq); iroh lane reports SKIPPED | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:calibration | implemented | rate-cap impairment below the loopback ceiling; noq socket pacing or iroh proxy | `rds-bench` scenario; [qualification](qualification.md) |
+| measure:recovery | implemented | live socket impairment (noq); iroh lane reports SKIPPED | `rds-bench` scenario; [qualification](qualification.md) |
 
 Notes:
 

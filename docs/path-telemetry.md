@@ -113,7 +113,7 @@ migration away from path zero, pending-probe exclusion, 70 sequential path opens
 past ID 63, actual event-buffer overflow with deliberately delayed consumption,
 sticky loss, unknown selection, observer cancellation, and post-close emptiness.
 Existing drop/stream ownership and failed-engine shutdown cases remain required.
-The [sampler lifecycle receipt](reports/rds-sampler-lifecycle-20260925.md)
+The sampler lifecycle receipt
 covers both backends, last-handle drop, stream survival, closure with a one-hour
 sampling interval, cancellation, late start and shared selected-gauge ownership.
 

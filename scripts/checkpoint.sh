@@ -5,9 +5,9 @@
 #
 # A gate id is registered exactly once below; an unknown id exits 2 —
 # a checkpoint with no registered checks is refused by design
-# (docs/implementation-plan.md §Checkpoint protocol).
+# (docs/qualification.md).
 #
-# Reports land in docs/reports/: bench-<ts>.{json,md} plus
+# Reports land in target/checkpoints/: bench-<ts>.{json,md} plus
 # checkpoint-<gate>.md, a checklist to fill in honestly before merge.
 
 set -euo pipefail
@@ -15,13 +15,16 @@ cd "$(dirname "$0")/.."
 
 GATE="${1:-}"
 TS="$(date -u +%Y%m%d-%H%M%S)"
-REPORTS="docs/reports"
-mkdir -p "$REPORTS"
+prepare_reports() {
+    mkdir -p target/checkpoints
+    REPORTS="$(mktemp -d "target/checkpoints/${TS}-XXXXXX")"
+}
 
 note() { printf '\033[1m== %s\033[0m\n' "$*"; }
 fail() { printf '\033[31mFAIL\033[0m %s\n' "$*" >&2; exit 1; }
 
 green_bars() {
+    prepare_reports
     note "fmt"
     cargo fmt --check || fail "cargo fmt --check"
     note "clippy"
@@ -51,13 +54,13 @@ ${extra}
 
 ## Manual checklist (fill before merge)
 - [ ] All "not run" items above explained
-- [ ] Reports committed: bench-*.json, bench-*.md, this file
+- [ ] Reports retained as qualification artifacts: bench-*.json, bench-*.md, this file
 - [ ] docs/ updated for anything this wave changed
 - [ ] security/unsafe review done for new code paths
 EOF
     note "wrote $REPORTS/checkpoint-${gate}.md"
 
-    note "append hash-chained machine receipt (docs/receipts/)"
+    note "append hash-chained machine receipt (target/checkpoints/)"
     local receipt_args=(--report "$REPORTS/checkpoint-${gate}.md")
     local artifact
     for artifact in "$@"; do
@@ -496,8 +499,7 @@ c8)
   enforced at create; review checks stat %a on deployed hosts
 - ports/firewall/runbook/failure-modes: docs/deployment.md
 - release build + --version smoke: PASS
-- REAL-METAL EVIDENCE: attested in the private estate repository's
-  docs/reports/rds-e2e-<date>.md (host facts are estate-private) —
+- REAL-METAL EVIDENCE: attested in private deployment qualification artifacts (host facts are private) —
   this gate covers the artifact layer; ssh-across-NAT, soak and
   desktop-smoke rows are attested there"
     ;;
@@ -554,7 +556,7 @@ PY
   impairment mismatch, failed scenario, single-sample, NaN, absent
   metric: PASS
 - comparator CLI accepts an equal-profile clean pair: PASS
-- W0.1 regression inventory: see remediation-progress.md table
+- W0.1 regression inventory: see docs/capability-matrix.md
 - W0.3 owned-relay bench world + W0.5 capability matrix + W0.6 receipt
   schema: pending their own increments — this gate does not close W0"
     ;;
@@ -562,6 +564,8 @@ PY
     cat <<EOF
 unknown or unregistered gate: '${GATE}'
 registered gates: c0 c1 c2 c3 c4 c5 c6 c7 c8 r0-evidence
+  w4-wayland-portal w6-tabbed-workspace w1-sync-supervision w8-journal-scope
+  w3-path-snapshot w8-journal-admission w9-audio-foundation w8-directory-foundation
 a checkpoint with no registered checks is refused by design.
 EOF
     exit 2

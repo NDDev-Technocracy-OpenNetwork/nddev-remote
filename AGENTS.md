@@ -23,7 +23,8 @@ private data.
   backend probe orders, cfg conventions
 - `docs/conventions.md` — layering, safety, errors, wire, testing rules
 - `docs/roadmap.md` — milestone gates; a change belongs to a milestone
-- `docs/implementation-plan.md` — workstreams, tasks, tests, exit criteria
+- `docs/qualification.md` — checkpoint procedure and acceptance criteria
+- `docs/stability-plan.md` — remaining work and qualification sequence
 
 ## Checks
 
@@ -34,10 +35,11 @@ just test rds-desktop/x11  # Linux native feature lane
 scripts/checkpoint.sh <gate>   # wave-close gate; registered ids only
 ```
 
-CI runs fmt + clippy + test on `ubuntu-latest` and `macos-latest`.
+CI runs fmt + clippy + test on Ubuntu and macOS.
 `rds-bench` is the measurement harness; reports land in
-`docs/reports/` and are part of every wave's checkpoint evidence.
+`target/checkpoints/` and are part of every wave's checkpoint evidence.
 
 ## Git
 
-Conventional Commits, signed commits, `main` is pull-request only.
+Conventional Commits, signed commits, PRs target `dev`; successful dev push checks qualify promotion to `main`.
+Release artifacts and numeric tags remain bound to `main`.

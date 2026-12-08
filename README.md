@@ -21,10 +21,9 @@ qualification; build success alone does not establish macOS serving capability.
 See [docs/architecture.md](docs/architecture.md) for the protocol decisions.
 
 Current capabilities and limits are in the [capability matrix](docs/capability-matrix.md).
-The [stability plan](docs/stability-plan-20261009.md) orders remaining
-implementation and qualification work; the [remediation plan](docs/remediation-plan.md)
-retains its acceptance criteria. The [September 24 audit](docs/reports/rds-audit-20260924.md)
-is historical defect evidence, not the current implementation status.
+The [stability plan](docs/stability-plan.md) orders remaining
+implementation and qualification work; the [qualification contract](docs/qualification.md)
+retains the acceptance criteria. Historical evidence remains in Git history.
 
 The `0.1.1` [engineering preview](docs/releases.md) packages the desktop-enabled
 client, agent and viewer for Linux x86_64 and macOS arm64, including separate Mac
@@ -197,7 +196,7 @@ v0.1 foundation: SSH/TCP forwarding, a single-file transfer engine, a
 feature-gated X11 capture/H.264 pipeline and [native GPU viewer](docs/native-viewer.md),
 discovery and grant primitives, and transport metrics. Native macOS/Wayland
 serving backends remain incomplete. Known correctness and security blockers are
-tracked in the audit above; this is not a production-readiness claim.
+tracked in the stability plan and capability matrix; this is not a production-readiness claim.
 Public API and wire protocol are not stable. What each part actually
 claims — implemented, experimental, stub or unavailable, with runtime
 prerequisites — is versioned in

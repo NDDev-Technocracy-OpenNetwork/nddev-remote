@@ -75,5 +75,4 @@ RSS/FD acceptance. Configurable/negotiated timeout classes, retry jitter, agent
 online startup, relay bootstrap, desktop/media deadlines, local-disconnect
 cancellation while TCP open is pending, global fairness and production network
 qualification remain open. The `ssh` command remains a transport forward to an
-SSH service; a Rust SSH client/server is separate W5 work. See the
-[receipt](reports/rds-client-lifecycle-20260925.md).
+SSH service; a Rust SSH client/server is separate W5 work.

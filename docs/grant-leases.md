@@ -1,7 +1,6 @@
 # Destination-bound grants and renewable connection leases
 
-Status: **W2.3 partial**, Linux implementation and regression evidence in the
-[dated receipt](reports/rds-grant-leases-20260925.md). This is a breaking signed
+Status: **W2.3 partial**, Linux implementation and regression coverage. This is a breaking signed
 token/local IPC update. It does not implement an authority service or close W2.
 
 ## Signed contract and issuer responsibilities

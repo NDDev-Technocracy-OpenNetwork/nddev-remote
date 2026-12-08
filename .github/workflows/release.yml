@@ -4,8 +4,9 @@ name: release
 # Only the tag path obtains publication credentials; existing releases are immutable.
 on:
   pull_request:
+    branches: [dev, main]
   push:
-    branches: [main]
+    branches: [dev, main]
     tags: ["[0-9]+.[0-9]+.[0-9]+"]
   workflow_dispatch:
     inputs:
@@ -130,7 +131,7 @@ jobs:
           commit="$(git rev-parse HEAD)"
           git merge-base --is-ancestor "$commit" origin/main
           test "$(gh api "repos/$GH_REPO/git/ref/tags/$VERSION" --jq .object.sha)" = "$(git rev-parse "refs/tags/$VERSION")"
-          # Required product/supply-chain evidence is from the default branch,
+          # Required product/supply-chain evidence is from main,
           # on this exact source commit. Missing, ambiguous or failed runs stop.
           gh api --method GET --paginate --slurp "repos/$GH_REPO/actions/runs" \
             -f head_sha="$commit" -f per_page=100 > "$RUNNER_TEMP/checks.json"

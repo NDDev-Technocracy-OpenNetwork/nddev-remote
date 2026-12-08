@@ -199,5 +199,5 @@ SSH/video/sync lease/revocation soak. Explicit same-scope [grant renewal](grant-
 now preserves the underlying live TCP stream; it does not reattach a lost PTY.
 The full W5 gate remains open.
 
-The [dated implementation receipt](reports/rds-ssh-20260925.md) records the
+The dated implementation receipt records the
 final local checks, source/configuration hashes and qualification limits.

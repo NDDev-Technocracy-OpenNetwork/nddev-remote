@@ -1,0 +1,34 @@
+name: promotion
+
+on:
+  # Only successful same-repository dev pushes qualify. No event code or artifacts execute.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [ci, desktop-runtime, observability, security, supply-chain, release]
+    types: [completed]
+    branches: [dev]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  promote:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev') ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'dev' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/promote.yml@e101afef71f5b2828202fb7405bae49511c7e85f # v0.7.0
+    secrets: inherit # zizmor: ignore[secrets-inherit] The dev-only promotion environment owns the writer key.
+    with:
+      check-workflow: ci.yml
+      required-workflows: |
+        desktop-runtime.yml
+        observability.yml
+        security.yml
+        supply-chain.yml
+        release.yml
+      hosted-runner: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read

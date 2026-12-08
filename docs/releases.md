@@ -83,11 +83,17 @@ accepted predecessor without resetting identity, keyrings or the desktop session
 
 ## Publication contract
 
+Open ordinary changes against `dev`. A push to `dev` runs CI, desktop runtime,
+observability, security, supply-chain and the release contract. Promotion moves
+`main` forward only to an exact dev commit with successful push runs of all six
+workflows. The `promotion` environment is restricted to `dev` and holds the
+repository writer key. A promotion push starts the main qualification workflows.
+
 `desktop-runtime.yml` builds and tests the three desktop executables natively on
 Linux and macOS. Its successful `main` push attests the exact executable and Mac
-application archives. PR artifacts remain test inputs, without main acceptance
+application archives. PR and dev artifacts remain test inputs, without main acceptance
 provenance. `release.yml` checks the promotion contract and generates the exact
-source archive/SBOM on PRs and `main`, with no publication authority.
+source archive/SBOM on PRs, `dev` and `main`, with no publication authority.
 
 An annotated signed numeric tag may publish only when all of these hold:
 

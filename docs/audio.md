@@ -4,7 +4,7 @@
 bounded Opus packet validation, fixed 20 ms encoding/decoding and a bounded
 reorder buffer. There is no device callback, transport task, playout clock,
 microphone authorization or A/V synchronization yet. Those remain W9.1 in the
-[stability plan](stability-plan-20261009.md).
+[stability plan](stability-plan.md).
 
 ## Packet profile
 
