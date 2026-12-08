@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+**Engineering preview.** The workspace uses Rust 1.100.1 and updated shared
+CI actions. The existing transport patches and preview release process remain
+unchanged.
+
 ## [0.1.4] - 2026-11-08
 
 **Engineering preview.** Ordinary native viewers retain live health and fault
