@@ -60,5 +60,5 @@ workers, relay queues or blocking disk jobs. A service can still occupy a slot
 until its own deadline/progress policy completes. Negotiated session IDs,
 per-service fairness, full timeout/retry classes, global load/RSS/FD acceptance,
 physical network failover and native macOS qualification remain separate work.
-See the [receipt](reports/rds-agent-lifecycle-20260925.md). No remediation wave is
+No remediation wave is
 closed by this increment.

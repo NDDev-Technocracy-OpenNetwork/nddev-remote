@@ -2,9 +2,7 @@
 
 Current behavior is recorded in the [capability matrix](capability-matrix.md)
 and the owning code/contracts; unfinished work is ordered by the
-[stability plan](stability-plan-20261009.md). The
-[September 24 audit](reports/rds-audit-20260924.md) is historical defect evidence,
-and the [remediation plan](remediation-plan.md) retains acceptance requirements.
+[stability plan](stability-plan.md). The [qualification contract](qualification.md) retains acceptance requirements.
 Design goals and dated receipts do not establish current product acceptance.
 
 Standalone encrypted screen access between explicitly admitted devices. NDS
@@ -51,7 +49,7 @@ follows the start of that outstanding-work interval and which is not itself
 stalled. An older
 idle ACK cannot prove replacement progress during a common outage. The existing reliable
 stream transfers to that sibling through Noq's ordinary path-abandon machinery;
-the last open path is never retired. See [the recovery evidence](reports/rds-path-ack-progress-20261006.md).
+the last open path is never retired.
 
 Initial multipath validation has its own engine deadline, independent of idle
 policy for established paths. The budget uses three times the larger initial
@@ -82,7 +80,7 @@ loop: that could close every IP sibling. The retained IP prefers the locally
 established selection, otherwise the lowest RTT, so a selected path still being
 validated on another connection cannot remove the last local IP alternative.
 Pending opening retries deduplicate four-tuples and stale closed handles do not
-prevent restoration. See [standby evidence](reports/rds-warm-standby-20261006.md).
+prevent restoration.
 
 Directory publication also isolates a full disk from established transport.
 Only ENOSPC/quota failures are retryable. The publisher retains its exclusive
@@ -96,7 +94,7 @@ retry policy without recreating the endpoint or replaying application input.
 Status: version 0.1.0, with implemented connectivity, managed SSH/single-file
 transfer and an experimental native X11 desktop path. Current capability states
 live in [capability-matrix.md](capability-matrix.md); remaining acceptance and
-execution order live in [stability-plan-20261009.md](stability-plan-20261009.md).
+execution order live in [stability-plan.md](stability-plan.md).
 [Research](research.md) separates the dated stack survey from current decisions.
 
 Agent local service starts after endpoint bind, independently of external relay
@@ -153,8 +151,7 @@ signal and waits for policy-task cleanup, including after a stopped protocol
 I/O driver. Streams
 may legitimately outlive a Connection wrapper. Completed drivers are removed
 immediately, and `active_path_drivers()` exposes the owned endpoint's count.
-This boundary does not yet own every agent, relay or disk task; see the
-[lifecycle receipt](reports/rds-driver-lifecycle-20260925.md) for its tested scope.
+This boundary does not yet own every agent, relay or disk task.
 
 The shared [uni-stream router](uni-routing.md) is owned by facade connections
 and live inboxes, without a task/connection ownership cycle. A bounded task group
@@ -201,8 +198,7 @@ obsolete media work. An independent-picture lease holds admission until receipt;
 repeated requests coalesce during that recovery. X11 keyboard holds similarly
 own per-key native repeat suppression: the viewer forwards local OS repeats,
 so network delay cannot manufacture additional letters. Both native endpoints
-need the coordinated update. See [the regression receipt](reports/rds-interactive-repair-20261004.md)
-for tested boundaries and remaining installed-device qualification.
+need the coordinated update. Installed-device qualification remains open.
 
 Owned path policy now uses [validated eligibility](path-selection.md): only the
 handshake path is seeded; application-opened candidates stay Backup until an
@@ -785,7 +781,7 @@ requires a new run for qualification.
 ## Product scope and milestones
 
 [Roadmap](roadmap.md) owns the milestone definitions; the
-[stability plan](stability-plan-20261009.md) owns the current execution order.
+[stability plan](stability-plan.md) owns the current execution order.
 The code supplies a shared endpoint/session manager, signed discovery and
 grants, native russh client access through a scoped TCP adapter, durable
 resumable single-file transfer, and an experimental X11/OpenH264/native viewer.
@@ -830,11 +826,11 @@ ACK tracking remains counted, and slow ACKs are visible at the default warning
 level. Serving capture, pacing, media writers and receipts inherit their owning
 tracing span across task boundaries. Opt-in controlled visual response markers
 measure native input to submission of the matching response; the ordinary
-viewer does not inspect markers. See [the measurement receipt](reports/rds-causal-visual-probe-20261004.md).
+viewer does not inspect markers.
 
 ### Client transmit observation after a delayed control response
 
-The [passive reply-read observer](reports/rds-passive-control-read-20261006.md)
+The passive reply-read observer
 records framing progress during a control gap. Its independent task never polls
 the awaiting I/O future, queries transport locks or changes liveness; matched
 newer probes exclude older missing echoes from diagnostic freshness. Progress
@@ -898,8 +894,7 @@ that finished validation before actor registration. The small
 duplicate snapshot/event observations do not double-count paths. This does not
 replace the engine's validation or packet scheduling decisions.
 
-See [patch provenance](../vendor/noq-proto/RDS-PATCH.md) and
-[failure/qualification evidence](reports/rds-warm-standby-20261006.md).
+See [patch provenance](../vendor/noq-proto/RDS-PATCH.md).
 
 ### Prepared consented Wayland serving
 

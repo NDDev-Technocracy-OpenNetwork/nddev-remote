@@ -6,20 +6,19 @@ workers. Operational event filtering and export allowlists remain independent;
 retaining a span does not enable its filtered diagnostic messages.
 
 Scope: W10.1/W10.2, implemented incrementally alongside correctness work.
-The native [evidence-preservation increment](reports/rds-incident-evidence-20261005.md)
+The native evidence-preservation increment
 adds non-owning log-health observation, bounded incident retry and atomic private
 publication. Its counters are local metadata; it does not assert collector or
 OpenObserve delivery.
 The native desktop follow-up separates an idle image from actual outstanding
 presentation work and records the managed input queue/control-write boundaries
-in private metadata diagnostics. See
-[the stage receipt](reports/rds-desktop-stage-observability-20261005.md).
+in private metadata diagnostics.
 This is not a closure of W10, a production deployment or a distributed tracing
-implementation. See [current remediation state](remediation-progress.md).
-The [O1 2026-09-25 Linux receipt](reports/rds-observability-20260925.md) records
+implementation. See [current capability matrix](capability-matrix.md).
+The O1 2026-09-25 Linux receipt records
 444 workspace and 239 expanded tests, the actual collector/backend pipeline,
 and two 100-probe development ping runs with JSON telemetry enabled.
-The [2026-09-26 alert qualification follow-up](reports/rds-alert-query-20260926.md)
+The 2026-09-26 alert qualification follow-up
 records an intermittent GitHub failure and strengthens fresh-query, ingestion,
 deduplication, cancellation and recovery checks without changing alert thresholds.
 
@@ -148,8 +147,7 @@ Cancellation/error remain distinct. The existing bounded schema/Vector projectio
 exports no grant payload, signature, nonce, lease revision or device identity.
 Update the shipped Vector projection alongside these binaries; older operation
 allowlists drop the new authorization records. See
-[renewal semantics and migration](grant-leases.md) and its
-[validation receipt](reports/rds-grant-leases-20260925.md).
+[renewal semantics and migration](grant-leases.md).
 
 ## Bounds, failure and shutdown
 
@@ -182,8 +180,7 @@ queue with drop-newest behavior. Retries can duplicate logs; use
 delivery acknowledgment, and collector-crash replay is not power-loss proof.
 
 This replaces the former 512 MiB disk queue after a reproduced low-volume stall
-in the pinned Vector 0.58.0 disk path; see the
-[follow-up receipt](reports/rds-alert-query-20260926.md). It uses Vector's standard
+in the pinned Vector 0.58.0 disk path; it uses Vector's standard
 [end-to-end acknowledgements](https://vector.dev/docs/architecture/end-to-end-acknowledgements/)
 without a patched collector binary. For an existing disk-queue deployment,
 drain and verify its pending records before changing buffer type; preserve its
@@ -371,7 +368,6 @@ authority for authorization/recovery. Prometheus-compatible consumers may round
 large integer revisions to floating-point precision: use the authenticated
 product state, never telemetry, to decide exact revision ordering. Labels remain
 bounded; the existing Vector admin projection accepts these fixed metric names.
-See [the implementation receipt](reports/rds-durable-metrics-20260925.md).
 
 ## Development qualification
 

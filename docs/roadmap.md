@@ -4,17 +4,14 @@ The [native clipboard and resource quality plan](quality-plan.md) defines the
 current text/image/file clipboard, low-write diagnostics and hardware-media
 increment. Its native acceptance remains open under issue210.
 
-Current execution order is in the [2026-10-09 stability plan](stability-plan-20261009.md).
-Reopened acceptance gates remain in the [2026-09-24 remediation plan](remediation-plan.md), backed by the
-[implementation/session audit](reports/rds-audit-20260924.md).
+Current execution order is in the [stability plan](stability-plan.md).
+Acceptance gates are defined in the [qualification contract](qualification.md).
 The milestones below preserve the original direction; historical checkpoint
 completion does not establish that the audited defects or product gaps are closed.
 
-The 2026-10-08 completion wave first landed the bounded `rds-audio` packet,
+The Audio work landed the bounded `rds-audio` packet,
 libopus and jitter core. Device capture/playback, agent admission and viewer
-playout remain separate until their platform and authorization gates pass; see
-the [completion workstreams](completion-plan-20261008.md) and the
-[scoped report](reports/rds-audio-core-20261008.md).
+playout remain separate until their platform and authorization gates pass; see the [audio contract](audio.md).
 
 The [native viewer](native-viewer.md) now implements W6.3 window/input and
 newest-frame GPU presentation, with bounded reconnect and media-gap recovery.
@@ -22,12 +19,12 @@ The X11 serving increment removes fixed idle polling and supports explicit
 software downscaling. This advances W6.1–W6.4/W6.6/W6.7; it does not close the
 v0.3 hardware-codec, geometry, quality or glass-to-glass acceptance gates.
 
-The [borrowed X11 capture increment](reports/rds-desktop-cpu-20261008.md)
+The borrowed X11 capture increment
 removes the native-resolution staging copy before synchronous software encode.
 Its isolated conversion measurement advances W6.1 CPU work; it retains the
 existing codec quality, FPS and recovery contracts and does not close those gates.
 
-The explicit [validated-payload receipt increment](reports/rds-payload-receipts-20261005.md)
+The explicit validated-payload receipt increment
 advances W6.8/WS5 delivery: bounded sender admission follows an exact complete-read
 proof instead of a potentially delayed FIN acknowledgement. Legacy behavior and
 reference/deadline limits remain. Installed mixed-load/idle latency and stability
@@ -49,11 +46,9 @@ acceptance gates; the local pipeline does not close product or release gates.
 
 Each workstream ends at a named **checkpoint** — a reproducible
 verification bundle (functional, simulation, impairment, interop,
-fuzz, soak, security layers as applicable) whose report is committed
-to `docs/reports/` before the next wave starts. Order is chosen so
-the riskiest owned layers (transport, relay) are proven early. The
-task-level plan, checkpoint protocol and per-gate check tables live
-in [implementation-plan.md](implementation-plan.md).
+fuzz, soak, security layers as applicable) whose results are retained as qualification artifacts before the next wave starts.
+The checkpoint procedure and performance acceptance targets are in
+[qualification.md](qualification.md).
 
 ## v0.1 — foundation (done)
 
@@ -121,6 +116,6 @@ qualification are required before claiming the failover gate.
 
 - CI green on `ubuntu-latest` + `macos-latest`; fmt/clippy/test +
   `cargo deny` licenses.
-- Every milestone ends with a `docs/reports/` entry: what was measured,
+- Every milestone ends with retained qualification evidence: what was measured,
   on what network, p50/p99 numbers.
 - `docs/research.md` §7 risk register revisited at each gate.

@@ -43,9 +43,7 @@ refresh; this is not a glass-to-glass latency guarantee. Suboptimal surfaces
 reconfigure before the next acquisition, and recovered surfaces repaint even
 without incoming video. Local UI repaint deadlines share the event loop with
 clipboard deadlines instead of depending on a changing remote picture. A native
-RedrawRequested paints once; it never feeds itself into another redraw request. See
-[the chrome follow-up](reports/rds-workspace-chrome-20261010.md) for evidence and
-the remaining intermittent-artifact diagnosis boundary.
+RedrawRequested paints once; it never feeds itself into another redraw request. The reported intermittent artifact has not been reproduced.
 
 **Settings** changes only the selected display: HD / Full HD / native geometry,
 1–240 FPS, local keyboard/mouse enablement, focused text clipboard and validated
@@ -98,8 +96,7 @@ existing private recorder. GPU uploads and frame/input state are counted for the
 owning tab. **About** contains the embedded fonts' unchanged copyright/license
 notices; native packaging includes the same notices.
 
-Current qualification and remaining platform/network boundaries are recorded in
-[the workspace report](reports/rds-tabbed-workspace-20261010.md). A synthetic
+A synthetic
 native preview is not proof of multi-device network or installed acceptance.
 
 Ordinary observation keeps live metadata and fault history in memory instead of
@@ -314,7 +311,6 @@ Legacy managed/headless APIs retain their original combined socket. The native
 viewer requires the additive v5 separated-channel commands; an older agent
 refuses them without silently reverting to the coupled route. Update the local
 agent and viewer together. Remote desktop framing and grants are unchanged.
-See [the independent-event qualification](reports/rds-event-isolation-20261002.md).
 
 The viewer uses ordinary OS window stacking and can move behind other
 applications. An occluded Metal surface may pause presentation. Returning focus
@@ -390,8 +386,7 @@ apply the stronger response once. Existing bitrate bounds, frame deadlines,
 three-frame admission and reference-preserving live encoder updates still apply.
 Health and reduction logs expose newly delayed payload bytes alongside frame
 counts. The 16 KiB qualification is a bounded application heuristic, not a
-measurement of path capacity or a minimum image-quality guarantee. See
-[the regression receipt](reports/rds-payload-pressure-20261003.md).
+measurement of path capacity or a minimum image-quality guarantee.
 
 Loss-only reductions now also respect recent timely transport goodput. Two
 adjacent one-second windows must each contain at least three complete timely
@@ -401,7 +396,6 @@ no such credit. Unknown/changed paths, outstanding late receipts, actual failure
 or stale/idle evidence clear the observation. RTT/producer pressure, delivery
 holds and negotiated ceilings retain their existing limits. This estimates
 confirmed transport delivery, not decoded/displayed quality or total capacity.
-See [the qualification boundary](reports/rds-confirmed-goodput-20261002.md).
 
 With no unconfirmed media, an independent key of at most 64 KiB starts under
 QUIC pacing without an extra application wait. Larger keys, dependent frames
@@ -485,8 +479,7 @@ desktop from reducing its bitrate solely because it resumed after waiting.
 The X11 software producer borrows the completed MIT-SHM frame during synchronous
 conversion/encode, avoiding the native-size BGRA allocation and staging copy.
 Downscaling reads this view directly and allocates only the scaled output;
-owned capture consumers retain independent snapshots. See the
-[CPU measurement and qualification limits](reports/rds-desktop-cpu-20261008.md).
+owned capture consumers retain independent snapshots.
 The software producer treats `max_fps` as a ceiling and accounts for measured
 capture/conversion/codec work when scheduling its next frame. Fixed capture
 CPU cost cannot reduce network bitrate simply by exceeding a 60 FPS interval.
@@ -587,7 +580,7 @@ report absence. These flags are diagnostic evidence, not a renderer eligibility
 or foreground policy. An occluded snapshot taken after switching to another app
 cannot establish that a preceding typing stall happened while visible. The title
 is updated only when connection status changes, avoiding identical title writes
-on frame wakeups. See [the observation receipt](reports/rds-native-window-observation-20261006.md).
+on frame wakeups.
 
 Private `rds_desktop::input_timing=trace` records add the managed IPC receipt,
 bounded control-queue admission and network control-write start/completion.
@@ -627,7 +620,7 @@ backend identifies presentation independently of the H.264 codec backend.
 attempt's native call drains. Timings reset for a newly drawn epoch. A completion
 from a retired epoch increments `retired_draw_completions` and does not supply
 the new attempt's frame/probe timing. Snapshot state and the associated report
-are collected under one owner lock. See [the native attribution observation](reports/native-render-attribution.md).
+are collected under one owner lock. See the native attribution observation.
 
 `control_echo_age_ms` measures time since an actually observed heartbeat echo,
 using the viewer's clock. The last RTT is a historic sample; it does not prove
@@ -898,8 +891,7 @@ only for keys it already forwarded and still holds, without repeating clipboard
 side effects. The X11 sink suppresses autonomous per-key repeat during those
 holds, pulses an intentional client repeat and restores the original setting
 when its last controller releases. This prevents a late KeyUp from manufacturing
-letters. Update both native viewer and serving agent together. See the
-[regression receipt](reports/rds-interactive-repair-20261004.md) for scope limits.
+letters. Update both native viewer and serving agent together.
 
 
 ### Diagnostic evidence health
@@ -948,7 +940,7 @@ streams. This does not guarantee8-second recovery when networking is unavailable
 or revoke already applied input. The existing no-replay/canceled-ACK diagnostics
 remain essential to interpreting uncertain delivery.
 
-The [interactive retry and modifier follow-up](reports/rds-control-retry-modifiers-20261005.md) requires stable control confirmation before resetting retry backoff and deduplicates physical/flags key transitions.
+The interactive retry and modifier follow-up requires stable control confirmation before resetting retry backoff and deduplicates physical/flags key transitions.
 
 ## Private heartbeat stage observation
 
@@ -1020,7 +1012,7 @@ this mode uses their window manager's fullscreen behavior, not macOS Spaces.
 Primary contracts: [winit fullscreen](https://docs.rs/winit/0.30.13/winit/window/enum.Fullscreen.html)
 and [Apple Spaces](https://support.apple.com/guide/mac-help/work-in-multiple-spaces-mh14112/mac).
 
-The [October 11 increment report](reports/rds-clipboard-lan-spaces-20261011.md) separates completed checks from native/installed acceptance and retained control-tail failures.
+The October 11 increment report separates completed checks from native/installed acceptance and retained control-tail failures.
 
 With `--remote-cursor-embedded`, the local pointer is hidden only over connected
 interactive video in the focused window; the cursor captured in the remote image

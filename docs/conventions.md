@@ -91,7 +91,7 @@ Rules every change follows. CI enforces what it can; the rest is review.
 - Protocol/interop tests live in `tests/` of the owning crate; e2e
   transport tests must not require a display.
 - Benchmarks are acceptance gates for the transport and media work —
-  numbers land in `docs/reports/` per roadmap.
+  numbers land in `target/checkpoints/` per roadmap.
 
 ## Native build cache
 

@@ -5,7 +5,7 @@ not a completed directory acceptance gate. Configured enrollment and write-budge
 fairness and strict HTTP framing are implemented. A bounded 4096-identity Linux
 capacity/churn/reopen run passed. Explicit format-2 offline conversion is implemented.
 Legacy cutover, longer load/physical-failure tests
-and native macOS qualification remain in [the remediation plan](remediation-plan.md).
+and native macOS qualification remain in [the qualification contract](qualification.md).
 
 ## Directory HTTP profile
 
@@ -42,7 +42,7 @@ with a narrower supported profile; full RFC HTTP interoperability is not claimed
 DNS/TCP/TLS/HTTP share the client deadline; server header and body reads share
 the connection deadline. A proxy or tunnel must preserve this profile. Particular
 edge products and production latency have not been qualified. See the
-[HTTP regression receipt](reports/rds-http-20260924.md).
+HTTP regression receipt.
 
 ## Signed mutation contract
 
@@ -141,8 +141,7 @@ mutations; signature verification and both durability commits are included.
 Reopen includes whole-catalog validation. A failed invariant stops the command
 without manufacturing a successful report. These are storage measurements, not
 connection RTT, physical power-loss tests, filesystem-exhaustion injection or a
-production service-level guarantee. The [capacity receipt](reports/rds-capacity-20260924.md)
-records the run configuration and remaining qualification.
+production service-level guarantee.
 
 ## Publisher ownership
 

@@ -65,7 +65,7 @@ one atomic snapshot; a concurrent failure is handled by the subscribed policy.
 
 ## Evidence and remaining work
 
-The [receipt](reports/rds-mux-isolation-20260925.md) covers injected send and
+The receipt covers injected send and
 receive failures around real loopback QUIC, continuation of an already open
 stream, datagram exchange, QNT withdrawal, fresh connection admission on the
 surviving transport, and terminal shutdown with handles retained. Separate

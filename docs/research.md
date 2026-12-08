@@ -2,7 +2,7 @@
 
 This file preserves dated research and design proposals. Current capability
 claims follow the code, [capability matrix](capability-matrix.md) and owning
-contracts; current execution follows the [stability plan](stability-plan-20261009.md).
+contracts; current execution follows the [stability plan](stability-plan.md).
 An older stack survey or proposed backend here is not implemented support.
 
 ## 2026-10-11 BBR startup pacing and ordered control recovery
@@ -37,8 +37,7 @@ keeps loss and congestion state specific to a path. Validation and an old RTT
 do not establish current progress during a later outage. RDS's optional
 retirement policy now requires a still-fresh sibling ACK after the failed path's
 outstanding-work interval began. This is an RDS policy refinement, not an RFC
-threshold. Negative pre-failure/high-RTT tests supplement actual engine recovery;
-see [the scoped receipt](reports/rds-contemporaneous-fallback-20261007.md).
+threshold. Negative pre-failure/high-RTT tests supplement actual engine recovery.
 
 ## 2026-10-07 independently registered relay reserves
 
@@ -142,8 +141,7 @@ A non-owning health observer avoids waiting on a failed log sink to discover
 its failures. Four pending incident windows survive retryable storage failures;
 overflow is explicit. Complete private JSON publication prevents a partial
 write from masquerading as a completed incident. These boundaries do not provide
-lossless audit or power-loss durability. See
-[the increment receipt](reports/rds-incident-evidence-20261005.md).
+lossless audit or power-loss durability.
 
 ## 2026-10-05 bounded paste/control observation
 
@@ -188,11 +186,11 @@ are historical research, not current implementation instructions. Section 9's
 ownership decisions and dated follow-ups supersede proposals for iroh-blobs/docs,
 biscuit tokens, default Cubic or external helper stacks. Implemented capabilities
 and unfinished gates are in [the current matrix](capability-matrix.md) and
-[continuation plan](continuation-plan.md).
+[continuation plan](stability-plan.md).
 
 ## 0. Executive summary — what changed vs v0.1
 
-The October 2 [confirmed-goodput increment](reports/rds-confirmed-goodput-20261002.md)
+The October 2 confirmed-goodput increment
 uses timely frame-receipt bytes to constrain loss-only bitrate reductions.
 The maintained [WebRTC LossBasedBweV2](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/congestion_controller/goog_cc/loss_based_bwe_v2.cc)
 separates inherent loss, acknowledged rate and delay estimates; its
@@ -206,7 +204,7 @@ bitrate without delivery evidence can increase queues; [FQ-CoDel](https://www.rf
 documents why short per-flow queues matter to interactive traffic. Physical
 route bandwidth, NAT/migration and native long-session acceptance remain open.
 
-The [managed native dispatch regression](reports/rds-managed-control-20261002.md)
+The managed native dispatch regression
 separates the whole control future from receive/decode. Awaiting a codec inside
 a selected receive handler stops polling the other branches until that handler
 finishes, even when the codec uses `spawn_blocking`. Tokio documents
@@ -762,8 +760,7 @@ make RDS a WebRTC/GoogCC implementation. RDS retains QUIC congestion control,
 actual media-receipt pressure, RTT confirmation and its negotiated limits.
 Its application controller now holds the path estimate at 2–10% sampled loss
 and permits only receipt-backed, bounded recovery probes. Severe loss and real
-blocked delivery still reduce offered load. Installed native qualification is
-recorded in [the follow-up report](reports/rds-moderate-loss-20261002.md).
+blocked delivery still reduce offered load. Installed native qualification is separate from the application controller contract.
 
 ## Input-to-capture wake on composited X11
 
@@ -799,7 +796,7 @@ its bounded first-gap detection but coalesces further observations while a
 recovery is pending. Successful key receipt, actual reader failure and a bounded
 retry end that hold. This is application repair above QUIC, without replacing
 its loss detection or enlarging reader/decode budgets. The
-[follow-up report](reports/rds-reference-recovery-20261002.md) distinguishes the
+follow-up report distinguishes the
 real-stream regression, installed diagnostics and still-open native acceptance.
 
 ## 2026-10-02 native scheduling observations
@@ -825,7 +822,7 @@ distinguishing disposal from successful delivery and a broken current reference.
 The sender preserves that distinction both during writes and while awaiting the
 transport receipt. Existing peers can retain generic-stop recovery; this does
 not require a frame-layout or authorization change. The
-[real-stream receipt](reports/rds-obsolete-frame-20261002.md) records failing old
+real-stream receipt records failing old
 behavior, regression scope and the still-required installed qualification.
 
 
@@ -842,7 +839,7 @@ waits could delay input ACK/heartbeat observation despite the remote control
 stream's higher priority. The separated local event extension removes those
 two application waits while preserving existing admission, decode and ordering
 bounds. It does not bypass QUIC congestion/flow control or guarantee physical
-network failover. The [measurement boundary](reports/rds-event-isolation-20261002.md)
+network failover. The measurement boundary
 records blocked-body, FIFO and lifecycle regressions separately from installed
 native quality and latency acceptance. The old Iroh 0.96 network-change regression
 reported in upstream's January release note is not assumed to exist in pinned
@@ -871,7 +868,7 @@ and eight seconds without decoded progress, before the existing fifteen-second
 session watchdog. Fresh decoded progress alone rearms the attempts. The framed
 control regression covers a sixty-second idle interval, successful repair on
 the original channel, ongoing input/heartbeats and the unrecovered deadline.
-The [qualification report](reports/rds-idle-repair-20261003.md) keeps this fixture
+The qualification report keeps this fixture
 separate from native visibility and overnight acceptance.
 
 ## 2026-10-03 payload-qualified delivery pressure
@@ -888,7 +885,7 @@ The RDS soft-delay path now requires at least 16 KiB of newly delayed payload in
 each of two consecutive pacing intervals. This is an application heuristic to
 exclude sparse tiny updates, not the WebRTC ALR algorithm or a capacity estimate.
 Actual stalled outstanding delivery, hard failure, path feedback and existing
-bounded growth/deadlines remain. The [regression report](reports/rds-payload-pressure-20261003.md)
+bounded growth/deadlines remain. The regression report
 separates the reproduced quality collapse from installed network acceptance.
 
 ## 2026-10-04 client-paced keyboard repeat
@@ -904,8 +901,7 @@ The native regression reproduced eight presses from one down event with a
 the viewer forwards intentional repeats without re-running clipboard effects.
 Release/drop restores original native repeat state after the last owner.
 Abnormal process/X-server failure and competing local clients remain outside
-that cleanup guarantee. See [the combined repair receipt](reports/rds-interactive-repair-20261004.md)
-for the isolated fixture and coordinated-update requirement.
+that cleanup guarantee. Update both endpoints together.
 
 ## 2026-10-04 packetization qualification
 

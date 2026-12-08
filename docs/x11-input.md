@@ -73,7 +73,7 @@ Screen. This fixture never changes an operator's desktop keymap.
 The fixture checks real capture/DAMAGE, evdev keys/buttons, motion, lone scroll,
 screen mismatch/nonexistent screens, invalid numeric input and release on drop.
 `-noreset` keeps the disposable server alive between client lifetimes. Capture
-also compares a known painted pixel; see the [qualification report](reports/rds-x11-native-20260926.md).
+also compares a known painted pixel.
 Xvfb is a test fixture only. Physical/composited X11, Wayland and macOS native
 qualification and a graphical viewer still have their own gates.
 

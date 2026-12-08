@@ -76,4 +76,4 @@ handshake and authenticating the expected peer key remain mandatory.
 This transport boundary prepares mixed-version desktop integration. It does not
 introduce another default ALPN, change `rds/0`, select DesktopV6 automatically,
 change frozen desktop greetings, or claim clipboard/receiving-application
-acceptance. See [qualification scope](reports/protocol-offers.md).
+acceptance.

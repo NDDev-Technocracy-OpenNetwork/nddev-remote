@@ -159,9 +159,7 @@ a socket. `rds-agent --endpoint-config FILE` uses the same transport schema;
 its allowlist/grant and service policy must still be provisioned separately.
 
 Roundtrip, feature isolation, malformed/oversized inputs, list replacement and
-binary preflight are regression-tested. See the
-[2026-09-25 receipt](reports/rds-endpoint-config-20260925.md) for exact scope and
-remaining qualification.
+binary preflight are regression-tested.
 
 ## TCP service destinations
 
@@ -184,8 +182,7 @@ Equivalent IP spelling does not widen the permitted port or address; the
 development `allow_any_tcp` mode still requires a valid target. This is syntax
 and policy consistency, not DNS address pinning, SSH host-key verification or
 an implementation of the SSH protocol. Those remain separate workstreams.
-No wire tags or protocol version changed. See the
-[TCP destination receipt](reports/rds-tcp-target-20260925.md).
+No wire tags or protocol version changed.
 
 ## Agent admission options
 

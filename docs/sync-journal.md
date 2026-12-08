@@ -78,7 +78,7 @@ receive locks. The receive lock remains owned for as long as that work needs it;
 never forcibly removed to let a retry overlap. Immediate reconnection may still
 be refused while the previous operation unwinds. Recovery must reconcile actual
 verified content and allow bounded convergence, not assume a fixed sleep proves
-remote cleanup. See the [queued-store receipt](reports/rds-sync-cancel-20260925.md).
+remote cleanup.
 
 ## Recovery and cleanup
 
@@ -125,7 +125,7 @@ ordinary client wire formats remain unchanged.
 
 ## Evidence
 
-[The 2026-09-25 receipt](reports/rds-sync-journal-20260925.md) records before-fix
+The 2026-09-25 receipt records before-fix
 ownership/namespace failures, returned-error and process-exit matrices, recovery,
 confinement and remaining qualification. Error injection covers transaction
 boundaries and torn bodies, not actual physical power loss or a real full disk.

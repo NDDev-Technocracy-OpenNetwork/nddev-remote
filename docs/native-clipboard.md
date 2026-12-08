@@ -76,8 +76,7 @@ pasteboard worker's lifetime. A replacement with a different limit is refused
 while an old descriptor/native owner remains; an explicit new policy applies
 after the old resource drains. The source/reader tests exercise this boundary
 and capacity rejection before even a nonexistent pathname is opened.
-Native checks and source/probe bindings are recorded in
-[the descriptor admission report](reports/native-clipboard-descriptors.md).
+
 
 The desktop crate consumes this narrow file capability from `rds-sync` rather
 than introducing a second filesystem-transfer implementation. Sync's configured
@@ -131,8 +130,7 @@ The body owner also owns one metadata queue. Request ID allocation, exact route
 claim and queue commit share a synchronous admission section; queue rejection
 precedes body/ID allocation. Each request retains its original purpose before
 publication, and that cleanup precedes body-credit release. Selected-file
-requests, receipts and cancellations use this same queue. See
-[request-order qualification](reports/clipboard-request-order.md).
+requests, receipts and cancellations use this same queue.
 It neither opens an OS provider nor authorizes clipboard access by itself.
 An admitted request also owns its exact peer-failure slot before metadata is
 published. `Streams::refused` validates the desktop and routes a sticky first
@@ -141,7 +139,7 @@ receives and remote file completion without closing the screen connection.
 Verified representation bytes retain that signal and their original body
 reservation through parsing/publication. Unknown or finished IDs create no new
 authorization. The original native work still owns its reservation until actual
-cleanup. See [refusal qualification](reports/clipboard-refusal.md).
+cleanup.
 Real loopback tests cover simultaneous requests, a late canceled response,
 selected-file integrity without a staging file, and progressing control/media
 beside a backpressured file. The manager and GUI still need coordinated
@@ -177,8 +175,7 @@ through its work. A clipboard-channel failure remains independent of video/input
 
 This API does not implement the manager's native provider proxy, viewer focus
 and paste barriers, OS receiving-application publication or selected-file paste.
-The production manager/GUI does not opt into it yet. See
-[handshake qualification](reports/native-desktop-handshake.md).
+The production manager/GUI does not opt into it yet.
 
 `clipboard::peer` owns the symmetric native metadata channel for an explicitly
 admitted desktop. The caller prepares its exact route before acknowledging the
@@ -203,8 +200,7 @@ before cleanup completes. Consuming publication preparation validates immutable
 text/PNG off the UI/async executor; its blocking work keeps body credit and the
 original owner after waiter cancellation. A canceled gesture or peer refusal
 prevents preparation/receipt success. Verified/publication receipts remain
-observations, not proof of application paste. See
-[metadata peer qualification](reports/clipboard-metadata-peer.md).
+observations, not proof of application paste.
 
 `native::RemoteFiles` binds one validated offered selection to its negotiated
 body owner and metadata queue. Its request carries only an opaque selected ID
@@ -233,7 +229,7 @@ backend is still executing.
 Native queued jobs release the operation's original purpose before returning
 body credit and acknowledging drain. Real Mac/X11 reads hold that destruction
 open and verify that close stays pending; restoring the earlier job order makes
-the same checks fail. See [cleanup qualification](reports/native-cleanup-order.md).
+the same checks fail.
 
 The macOS adapter shares one sleeping AppKit owner per process, a bounded queue
 and body permits. A watching lease polls only native generation metadata; text
@@ -362,5 +358,4 @@ watcher. The common native operation timeout also bounds a complete UI operation
 The gate records metadata-only wait duration; no latency or CPU improvement is
 claimed from source structure alone. Negotiated text/PNG transport, target-native
 shortcut selection, native Wayland viewing and file receivers still require
-their product integration and receiving-application qualification. See the
-[viewer qualification report](reports/async-viewer-clipboard.md).
+their product integration and receiving-application qualification.

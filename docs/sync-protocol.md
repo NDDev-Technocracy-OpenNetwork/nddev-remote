@@ -125,7 +125,7 @@ maps to `Refuse`, which the peer also observes during the data phase.
 
 ## Validation
 
-[The 2026-09-25 receipt](reports/rds-sync-protocol-20260925.md) records the failing
+The 2026-09-25 receipt records the failing
 baseline cases, real-transport regressions, compatibility checks and remaining
 qualification. Existing transfer, resume, corruption, impaired-link and combined
 desktop/sync fixtures remain part of the workspace check matrix.

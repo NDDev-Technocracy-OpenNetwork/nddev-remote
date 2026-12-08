@@ -118,8 +118,7 @@ Development history included in this release:
   bounds and fresh synthetic state. Measure full-catalog renewal, deletion,
   reactivation and reopen; retain machine-readable evidence for 4096 identities.
   Production limits and storage behavior are unchanged. Document the pending
-  offline migration procedure and measured startup-validation cost. See the
-  [capacity receipt](docs/reports/rds-capacity-20260924.md).
+  offline migration procedure and measured startup-validation cost. See [record-state.md](docs/record-state.md).
 
 - Harden directory HTTP framing in both directions: reject duplicate lengths,
   transfer encoding, malformed fields/start lines and unsupported encodings;
@@ -471,8 +470,7 @@ Development history included in this release:
   `--record-ttl`; `rds-server` composes relay + directory + registry
   flags. `rds-bench` gains the G3 `resolve-connect` scenario: cold
   name→resolve→connect→first-byte per fresh endpoint. Gate `c3`:
-  G3 p50 well under the 300 ms budget (see
-  `docs/reports/checkpoint-c3.md`).
+  G3 p50 well under the 300 ms budget in the original checkpoint.
 - WS2 owned relay transport (`rds-relay` + `rds-net::backends::noq::relay`):
   shared wire protocol in `rds_core::relay` (`rds-relay/0` ALPN, control
   stream, `[32B key][payload]` datagram frames); owned server with
@@ -530,8 +528,7 @@ Development history included in this release:
   (loss/delay/jitter/rate), JSON+markdown reports and suite-vs-suite
   drift comparison (`max(rel, floor)` rule, separate tail band).
   `scripts/checkpoint.sh` implements the gate machinery from
-  `docs/implementation-plan.md`; gate `c0` passed with committed
-  evidence under `docs/reports/` (baseline-iroh.md).
+  the checkpoint protocol; gate `c0` passed with evidence retained in Git history.
 - Workspace restructure for the full-ownership architecture
   (`docs/research.md` §9): `rds-transport` renamed `rds-net` with
   `backends::{iroh,noq}`; new crates `rds-discovery` (signed endpoint
