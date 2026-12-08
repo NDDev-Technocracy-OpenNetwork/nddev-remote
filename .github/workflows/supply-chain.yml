@@ -25,7 +25,7 @@ jobs:
     - name: Select the Rust toolchain
       run: |
         rustup show active-toolchain
-    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
+    - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@e101afef71f5b2828202fb7405bae49511c7e85f # v0.7.0
       with:
         # The pinned installer catalog supports 0.22.1, not 0.22.2.
         tools: cargo-deny@0.22.1
